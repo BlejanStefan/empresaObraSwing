@@ -1,0 +1,115 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="ListadoDeObrasPorTrabajador" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="331052ff-5896-4a72-8c40-c35662e4e652">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ConexionContrucciones"/>
+	<parameter name="P_Fecha_Ini" class="java.lang.String"/>
+	<parameter name="P_Fecha_Fin" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[SELECT DISTINCT
+    T.NIF AS NIF_Trabajador,
+    T.NOMBRE AS Nombre_Trabajador,
+    O.COD_OBRA,
+    O.DESCRIPCION AS Nombre_Obra
+FROM
+    TRABAJADORES T
+JOIN
+    SERVICIOS S ON T.NIF = S.NIF_TRAB
+JOIN
+    OBRAS O ON S.COD_OBRAS = O.COD_OBRA
+WHERE
+    -- 1. Convierte la fecha de la DB (DDMMYYYY) a un número JULIANDAY
+    JULIANDAY(
+        SUBSTR(S.FECHA, 5, 4) || '-' ||   -- YYYY-
+        SUBSTR(S.FECHA, 3, 2) || '-' ||   -- MM-
+        SUBSTR(S.FECHA, 1, 2)             -- DD
+    )
+    BETWEEN
+    -- 2. Convierte el parámetro de inicio (DDMMYYYY) a un número JULIANDAY
+    JULIANDAY(
+        SUBSTR($P{P_Fecha_Ini} , 5, 4) || '-' ||
+        SUBSTR($P{P_Fecha_Ini} , 3, 2) || '-' ||
+        SUBSTR($P{P_Fecha_Ini} , 1, 2)
+    ) 
+    AND 
+    -- 3. Convierte el parámetro de fin (DDMMYYYY) a un número JULIANDAY
+    JULIANDAY(
+        SUBSTR($P{P_Fecha_Fin} , 5, 4) || '-' ||
+        SUBSTR($P{P_Fecha_Fin} , 3, 2) || '-' ||
+        SUBSTR($P{P_Fecha_Fin} , 1, 2)
+    )
+ORDER BY
+    T.NOMBRE,
+    O.COD_OBRA;]]></query>
+	<field name="NIF_Trabajador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NIF_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.label" value="NIF_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="TRABAJADORES"/>
+	</field>
+	<field name="Nombre_Trabajador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Nombre_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.label" value="Nombre_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="TRABAJADORES"/>
+	</field>
+	<field name="COD_OBRA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.label" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<field name="Nombre_Obra" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Nombre_Obra"/>
+		<property name="com.jaspersoft.studio.field.label" value="Nombre_Obra"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<group name="NIF_Trabajador">
+		<expression><![CDATA[$F{NIF_Trabajador}]]></expression>
+		<groupHeader>
+			<band height="58">
+				<element kind="textField" uuid="e137e3e3-6ab5-4342-92f9-d2ed6e479172" x="360" y="10" width="100" height="30">
+					<expression><![CDATA[$F{NIF_Trabajador}]]></expression>
+				</element>
+				<element kind="textField" uuid="0380e95f-7346-4e24-a249-893fe175c1ab" x="90" y="10" width="100" height="30">
+					<expression><![CDATA[$F{Nombre_Trabajador}]]></expression>
+				</element>
+				<element kind="staticText" uuid="6c6cc32a-9085-4533-8b61-2daddaf831e9" x="-10" y="10" width="100" height="30">
+					<text><![CDATA[Trabajador : ]]></text>
+				</element>
+				<element kind="staticText" uuid="5427da90-dc05-4242-9c0e-f9ab17934286" x="260" y="10" width="100" height="30">
+					<text><![CDATA[NIF :]]></text>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="rectangle" uuid="4ebe8516-859e-450e-883a-448842ec0dd6" mode="Opaque" x="-20" y="0" width="595" height="79" backcolor="#CC7472"/>
+		<element kind="staticText" uuid="81363c6d-067e-4a5d-bec2-a6a33a6ec872" x="-20" y="0" width="500" height="79" fontName="Algerian" fontSize="32.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Gucci]]></text>
+		</element>
+		<element kind="image" uuid="5023fb62-2766-492f-a197-0b2d5063101e" x="480" y="0" width="95" height="79" onErrorType="Blank">
+			<expression><![CDATA["./images/gucci.png"]]></expression>
+		</element>
+	</title>
+	<pageHeader height="40" splitType="Stretch">
+		<element kind="staticText" uuid="ce90660c-10be-4240-928f-638cb40f948a" x="-20" y="0" width="595" height="40" fontName="Algerian" fontSize="29.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[INFORME OBRAS POR TRABAJADORES]]></text>
+		</element>
+	</pageHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="e3e233aa-20de-420a-85df-fcc9c1d1ae13" x="120" y="40" width="100" height="30">
+				<expression><![CDATA[$F{COD_OBRA}]]></expression>
+			</element>
+			<element kind="staticText" uuid="9069a874-42b3-4296-b54a-5cc5a252a305" x="14" y="41" width="100" height="30">
+				<text><![CDATA[Codigo de obra : ]]></text>
+			</element>
+			<element kind="textField" uuid="e6c0057a-daac-4c78-9d74-c0b4dac8f85f" x="417" y="40" width="100" height="30">
+				<expression><![CDATA[$F{Nombre_Obra}]]></expression>
+			</element>
+			<element kind="staticText" uuid="f4ffc9be-a193-4682-907c-0c7093ec96ea" x="317" y="40" width="100" height="30">
+				<text><![CDATA[Descripción : ]]></text>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

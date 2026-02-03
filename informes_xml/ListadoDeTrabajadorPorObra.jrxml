@@ -1,0 +1,91 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="ListadoDeObrasPorTrabajador" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="98df5ec8-7609-41fd-9d37-e6061465bc90">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ConexionContrucciones"/>
+	<query language="SQL"><![CDATA[SELECT DISTINCT
+    O.COD_OBRA,
+    O.DESCRIPCION AS Nombre_Obra,
+    T.NIF AS NIF_Trabajador,
+    T.NOMBRE AS Nombre_Trabajador
+FROM
+    OBRAS O
+JOIN
+    SERVICIOS S ON O.COD_OBRA = S.COD_OBRAS -- Unir Obra con Servicio
+JOIN
+    TRABAJADORES T ON S.NIF_TRAB = T.NIF     -- Unir Servicio con Trabajador
+ORDER BY
+    O.COD_OBRA,
+    T.NOMBRE;]]></query>
+	<field name="COD_OBRA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.label" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<field name="Nombre_Obra" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Nombre_Obra"/>
+		<property name="com.jaspersoft.studio.field.label" value="Nombre_Obra"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<field name="NIF_Trabajador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NIF_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.label" value="NIF_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="TRABAJADORES"/>
+	</field>
+	<field name="Nombre_Trabajador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Nombre_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.label" value="Nombre_Trabajador"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="TRABAJADORES"/>
+	</field>
+	<group name="COD_OBRA">
+		<expression><![CDATA[$F{COD_OBRA}]]></expression>
+		<groupHeader>
+			<band height="44">
+				<element kind="staticText" uuid="64468778-9e0e-4168-9ce5-34c3c2340eb8" x="10" y="10" width="100" height="30">
+					<text><![CDATA[Codigó de Obra: ]]></text>
+				</element>
+				<element kind="staticText" uuid="84f5fa7c-cb18-42c9-bbb3-f97e7c00fb94" x="180" y="10" width="100" height="30">
+					<text><![CDATA[Descripción : ]]></text>
+				</element>
+				<element kind="textField" uuid="d2ba8fa7-efb8-4443-aa0c-d7ebdef9c007" x="90" y="10" width="80" height="19">
+					<expression><![CDATA[$F{COD_OBRA}]]></expression>
+				</element>
+				<element kind="textField" uuid="ed5fbb48-7454-455c-9bec-736d202f6d17" x="250" y="10" width="100" height="30">
+					<expression><![CDATA[$F{Nombre_Obra}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="rectangle" uuid="4ebe8516-859e-450e-883a-448842ec0dd6" mode="Opaque" x="-20" y="0" width="595" height="79" backcolor="#CC7472"/>
+		<element kind="staticText" uuid="81363c6d-067e-4a5d-bec2-a6a33a6ec872" x="-20" y="0" width="500" height="79" fontName="Algerian" fontSize="32.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Gucci]]></text>
+		</element>
+		<element kind="image" uuid="5023fb62-2766-492f-a197-0b2d5063101e" x="480" y="0" width="95" height="79" onErrorType="Blank">
+			<expression><![CDATA["./images/gucci.png"]]></expression>
+		</element>
+	</title>
+	<pageHeader height="40" splitType="Stretch">
+		<element kind="staticText" uuid="ce90660c-10be-4240-928f-638cb40f948a" x="-20" y="0" width="595" height="40" fontName="Algerian" fontSize="29.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[INFORME TRABAJADORES POR OBRA]]></text>
+		</element>
+	</pageHeader>
+	<detail>
+		<band height="67" splitType="Stretch">
+			<element kind="staticText" uuid="be28585d-3d3e-466e-ad04-2bdf705eca46" x="10" y="20" width="100" height="30">
+				<text><![CDATA[Trabajador : ]]></text>
+			</element>
+			<element kind="staticText" uuid="b3eeb79b-a0d8-4d3c-8f6a-dc7078622f14" x="240" y="20" width="100" height="30">
+				<text><![CDATA[NIF :]]></text>
+			</element>
+			<element kind="textField" uuid="73d57755-9ef1-476f-a5b3-0ad867d47ca8" x="340" y="20" width="100" height="30">
+				<expression><![CDATA[$F{NIF_Trabajador}]]></expression>
+			</element>
+			<element kind="textField" uuid="a27a8835-d413-4894-9e89-a55b6b06d803" x="110" y="20" width="100" height="30">
+				<expression><![CDATA[$F{Nombre_Trabajador}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

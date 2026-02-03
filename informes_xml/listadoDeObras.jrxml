@@ -1,0 +1,75 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="listadoDeObras" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="dc8b795a-3ac8-48fa-af56-b778ad4e0f4f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ConexionContrucciones"/>
+	<query language="SQL"><![CDATA[SELECT
+    COD_OBRA,
+    DESCRIPCION,
+    FEC_TERMINA
+FROM
+    OBRAS
+ORDER BY
+    COD_OBRA;]]></query>
+	<field name="COD_OBRA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.label" value="COD_OBRA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<field name="DESCRIPCION" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DESCRIPCION"/>
+		<property name="com.jaspersoft.studio.field.label" value="DESCRIPCION"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<field name="FEC_TERMINA" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="FEC_TERMINA"/>
+		<property name="com.jaspersoft.studio.field.label" value="FEC_TERMINA"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="OBRAS"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="rectangle" uuid="4ebe8516-859e-450e-883a-448842ec0dd6" mode="Opaque" x="-20" y="0" width="595" height="79" backcolor="#CC7472"/>
+		<element kind="staticText" uuid="81363c6d-067e-4a5d-bec2-a6a33a6ec872" x="-20" y="0" width="500" height="79" fontName="Algerian" fontSize="32.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Gucci]]></text>
+		</element>
+		<element kind="image" uuid="5023fb62-2766-492f-a197-0b2d5063101e" x="480" y="0" width="95" height="79" onErrorType="Blank">
+			<expression><![CDATA["./images/gucci.png"]]></expression>
+		</element>
+	</title>
+	<pageHeader height="40" splitType="Stretch">
+		<element kind="staticText" uuid="ce90660c-10be-4240-928f-638cb40f948a" x="-20" y="0" width="595" height="40" fontName="Algerian" fontSize="29.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[INFORME OBRAS]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="47" splitType="Stretch">
+		<element kind="staticText" uuid="8403a8ae-f99f-4d5b-830c-c99623291b33" x="-10" y="10" width="100" height="30">
+			<text><![CDATA[Codigo de obra]]></text>
+		</element>
+		<element kind="staticText" uuid="83015450-9029-4a0c-babd-75e9e1a53d33" x="120" y="10" width="160" height="30">
+			<text><![CDATA[Descripción de la Obra]]></text>
+		</element>
+		<element kind="staticText" uuid="bfe6aabd-1bc3-4163-ae84-8e48d161c41a" x="400" y="10" width="100" height="30">
+			<text><![CDATA[Fecha finalización]]></text>
+		</element>
+		<element kind="line" uuid="18379bd1-2bb3-4254-97e0-6fb2eb7d424a" x="110" y="1" width="1" height="44"/>
+		<element kind="line" uuid="092deb54-f7a4-44b1-8a4d-3925684ee2b4" x="380" y="1" width="1" height="44"/>
+	</columnHeader>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<element kind="textField" uuid="ef223ace-edaa-42c6-b3a5-5204c4dcc2a2" x="-10" y="9" width="100" height="30">
+				<expression><![CDATA[$F{COD_OBRA}]]></expression>
+			</element>
+			<element kind="textField" uuid="f54dcbf0-f0aa-444b-8bd6-4dd20b899fa0" x="130" y="9" width="100" height="30">
+				<expression><![CDATA[$F{DESCRIPCION}]]></expression>
+			</element>
+			<element kind="textField" uuid="e3767731-8599-4f23-945f-49e7d80b64e1" x="390" y="9" width="100" height="30">
+				<expression><![CDATA[$F{FEC_TERMINA}]]></expression>
+			</element>
+			<element kind="line" uuid="29722452-7ede-4ac0-9f52-beb80999ad76" x="-10" y="0" width="521" height="1"/>
+			<element kind="line" uuid="971956b0-8091-426c-9d48-15f0ef3232d1" x="110" y="1" width="1" height="44"/>
+			<element kind="line" uuid="757dfb03-5750-4a7b-8296-f8a779799bff" x="380" y="2" width="1" height="44"/>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>
